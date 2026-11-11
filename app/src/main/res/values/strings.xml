@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="album_create_failed">Could not create the album. Please try again.</string>
-  <string name="app_name">Paperize</string>
+  <string name="app_name">Paperize Fork</string>
   <string name="import_adding_folder">Adding folder…</string>
   <string name="import_adding_wallpapers">Adding wallpapers…</string>
   <string name="import_scanning">Scanning… %1$d found</string>

@@ -11,6 +11,10 @@
   [![Crowdin](https://badges.crowdin.net/paperize/localized.svg)](https://crowdin.com/project/paperize)
 </div>
 
+> **Fork notice:** This is a fork of [Paperize](https://github.com/Anthonyy232/Paperize) by Anthonyy232, licensed under GPL-3.0.
+> It adds **"Continue rotation from here"**: when you set a single wallpaper with shuffle off, the rotation continues in album order from the wallpaper after it.
+> It installs as `com.anthonyla.paperize.fork`, alongside the original.
+
 ---
 
 ## Features
