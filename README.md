@@ -18,6 +18,9 @@
   <a href="https://anthonyy232.github.io/Paperize/"><img src="https://img.shields.io/badge/Website-111111?style=for-the-badge" alt="Website"></a>
 </p>
 
+> **Fork notice:** This is a fork of [Paperize](https://github.com/Anthonyy232/Paperize) by Anthonyy232, licensed under GPL-3.0.
+> It installs as `com.anthonyla.paperize.fork`, alongside the original.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-albums-dark.png">
   <img src=".github/readme/feature-albums-light.png" alt="01. Albums, on rotation. The library with two albums, and an album open showing its wallpapers.">

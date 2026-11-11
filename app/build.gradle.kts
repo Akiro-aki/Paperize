@@ -34,7 +34,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.anthonyla.paperize"
+        applicationId = "com.anthonyla.paperize.fork"
         minSdk = 31
         targetSdk = 37
         versionCode = 61
