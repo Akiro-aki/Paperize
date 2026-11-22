@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.test.core.app.ApplicationProvider
+import com.anthonyla.paperize.core.RotationOrder
 import com.anthonyla.paperize.core.ScalingType
 import com.anthonyla.paperize.core.ScreenType
 import com.anthonyla.paperize.core.WallpaperMode
@@ -58,7 +59,7 @@ class SettingsRepositoryInstrumentedTest {
                 enableGrayscale = false
             )
             val full = ScheduleSettings(
-                enableChanger = true, separateSchedules = true, shuffleEnabled = true,
+                enableChanger = true, separateSchedules = true, shuffleEnabled = true, rotationOrder = RotationOrder.NAME_DESC,
                 homeEnabled = true, lockEnabled = true, homeAlbumId = "home", lockAlbumId = "lock", liveAlbumId = "live",
                 homeIntervalMinutes = 25, lockIntervalMinutes = 35, liveIntervalMinutes = 45,
                 scalingType = ScalingType.FIT, liveScalingType = ScalingType.NONE,

@@ -14,6 +14,11 @@ interface AlbumRepository {
 
     fun getFolderByIdFlow(folderId: String): Flow<Folder?>
 
+    /** Folder images included, in the album order. */
+    fun getAlbumWallpapersFlow(albumId: String): Flow<List<Wallpaper>>
+
+    suspend fun arrangeWallpapers(albumId: String, wallpaperIds: List<String>)
+
     suspend fun getFolderSummaries(albumId: String): List<FolderSummary>
 
     suspend fun getFolderSummary(folderId: String): FolderSummary?

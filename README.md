@@ -39,7 +39,7 @@ Paperize is an Android app that changes your home and lock screen wallpaper on a
 
 1. On first launch, choose **Static Mode** or **Live Wallpaper Mode**.
 2. In **Library**, tap **+** to create an album, then add images or a folder to it. Paperize reads JPG, PNG, WEBP, AVIF, HEIC/HEIF, BMP, GIF and TIFF.
-3. In **Wallpaper**, turn on **Lock**, **Home** or both, pick an album for each, and set the time interval: from 15 minutes to 30 days, one for both screens or one each with **Individual Scheduling**. Wallpapers go in order unless **Shuffle** is on.
+3. In **Wallpaper**, turn on **Lock**, **Home** or both, pick an album for each, and set the time interval: from 15 minutes to 30 days, one for both screens or one each with **Individual Scheduling**. With **Shuffle** off, **Rotation Order** sets the order: by name, date added or date modified, or **Custom**.
 4. Leave the rest to Paperize. **Wallpaper changing** pauses and resumes the schedule without clearing your albums. If changes arrive late, exempt Paperize from **Battery Optimization** in Settings.
 
 To skip ahead, use **Change wallpaper now** in the app, the Quick Settings tile, or the shortcut you get by long-pressing the app icon. Tap the bin under a wallpaper in **Current Wallpapers** to take it out of its album and move on.
@@ -47,6 +47,8 @@ To skip ahead, use **Change wallpaper now** in the app, the Quick Settings tile,
 ## Albums and effects
 
 Folders in an album are rescanned on their own, so new files join the rotation and deleted ones leave it; **Refresh folder** rescans one straight away. Images taken out of a folder stay out until you restore them under **Removed**. Removing something from an album never touches the file on your device.
+
+**Arrange** in an album lists all its images, folder images included, in their **Custom** order: drag one by its handle to move it. New images join at the end.
 
 Brightness, blur, vignette and a gray filter each have a strength slider and separate switches for home and lock. **Adaptive Brightness** follows the system's light or dark mode. Scaling is Fill, Fit, Stretch or None; **Blurred background** fills the space around a Fit wallpaper with a blurred copy, and **Horizontal scrolling** lets a wide Fill wallpaper move between home-screen pages.
 

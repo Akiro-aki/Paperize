@@ -9,6 +9,7 @@ import com.anthonyla.paperize.core.ScreenType
 import com.anthonyla.paperize.data.database.PaperizeDatabase
 import com.anthonyla.paperize.data.database.entities.AlbumEntity
 import com.anthonyla.paperize.data.mapper.toEntity
+import com.anthonyla.paperize.data.repository.SettingsRepositoryImpl
 import com.anthonyla.paperize.data.repository.WallpaperRepositoryImpl
 import com.anthonyla.paperize.domain.model.Wallpaper
 import com.anthonyla.paperize.testWallpaper
@@ -25,7 +26,7 @@ import org.junit.runner.RunWith
 class WallpaperPreparerInstrumentedTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
     private val db = Room.inMemoryDatabaseBuilder(context, PaperizeDatabase::class.java).build()
-    private val wallpapers = WallpaperRepositoryImpl(db)
+    private val wallpapers = WallpaperRepositoryImpl(db, SettingsRepositoryImpl(context))
     private val preparer = WallpaperPreparer(wallpapers, WallpaperRenderer(context))
 
     @After fun close() = db.close()

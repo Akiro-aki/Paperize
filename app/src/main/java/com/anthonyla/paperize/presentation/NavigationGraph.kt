@@ -14,9 +14,11 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import com.anthonyla.paperize.domain.model.Wallpaper
 import com.anthonyla.paperize.presentation.common.displayFileName
 import com.anthonyla.paperize.presentation.common.navigation.AlbumRoute
+import com.anthonyla.paperize.presentation.common.navigation.ArrangeRoute
 import com.anthonyla.paperize.presentation.common.navigation.FolderRoute
 import com.anthonyla.paperize.presentation.common.navigation.HomeRoute
 import com.anthonyla.paperize.presentation.common.navigation.NotificationRoute
@@ -26,6 +28,7 @@ import com.anthonyla.paperize.presentation.common.navigation.StartupRoute
 import com.anthonyla.paperize.presentation.common.navigation.WallpaperModeSelectionRoute
 import com.anthonyla.paperize.presentation.common.navigation.WallpaperViewRoute
 import com.anthonyla.paperize.presentation.screens.album_view.AlbumViewScreen
+import com.anthonyla.paperize.presentation.screens.arrange.ArrangeScreen
 import com.anthonyla.paperize.presentation.screens.folder_view.FolderViewScreen
 import com.anthonyla.paperize.presentation.screens.home.HomeScreen
 import com.anthonyla.paperize.presentation.screens.notification.NotificationPermissionScreen
@@ -123,14 +126,19 @@ fun NavigationGraph(
             )
         }
 
-        composable<AlbumRoute> {
+        composable<AlbumRoute> { entry ->
+            val albumId = entry.toRoute<AlbumRoute>().albumId
             AlbumViewScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onNavigateToFolder = { folderId ->
                     navController.navigate(FolderRoute(folderId))
                 },
+                onNavigateToArrange = { navController.navigate(ArrangeRoute(albumId)) },
                 onNavigateToWallpaperView = viewWallpaper
             )
+        }
+        composable<ArrangeRoute> {
+            ArrangeScreen(onNavigateBack = { navController.popBackStack() })
         }
 
         composable<FolderRoute> {

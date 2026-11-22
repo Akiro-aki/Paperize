@@ -1,5 +1,6 @@
 package com.anthonyla.paperize.domain.model
 
+import com.anthonyla.paperize.core.RotationOrder
 import com.anthonyla.paperize.core.ScalingType
 import com.anthonyla.paperize.core.ScreenType
 import com.anthonyla.paperize.core.WallpaperMode
@@ -12,6 +13,7 @@ data class ScheduleSettings(
     val enableChanger: Boolean = false,
     val separateSchedules: Boolean = false,
     val shuffleEnabled: Boolean = false,
+    val rotationOrder: RotationOrder = RotationOrder.CUSTOM,
     val homeEnabled: Boolean = false,
     val lockEnabled: Boolean = false,
     val homeAlbumId: String? = null,

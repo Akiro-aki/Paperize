@@ -12,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.SortByAlpha
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -57,12 +58,17 @@ enum class SortOption(val labelRes: Int) {
         }
 }
 
+class CustomSortOption(val label: String, val description: String, val onSelected: () -> Unit)
+
+/** With [custom], a first option stands for a custom order and is selected while [selectedOption] is null. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SortBottomSheet(
-    selectedOption: SortOption,
+    selectedOption: SortOption?,
     onSortSelected: (SortOption) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    title: String = stringResource(R.string.sort),
+    custom: CustomSortOption? = null
 ) {
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -75,12 +81,30 @@ fun SortBottomSheet(
     ) {
         Column(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).selectableGroup()) {
             Text(
-                text = stringResource(R.string.sort),
+                text = title,
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(AppSpacing.large)
             )
 
             HorizontalDivider()
+
+            custom?.let {
+                ListItem(
+                    content = { Text(it.label) },
+                    supportingContent = { Text(it.description) },
+                    leadingContent = { Icon(Icons.Default.SwapVert, contentDescription = null) },
+                    trailingContent = { RadioButton(selected = selectedOption == null, onClick = null) },
+                    modifier = Modifier.selectable(
+                        selected = selectedOption == null,
+                        role = Role.RadioButton,
+                        onClick = {
+                            it.onSelected()
+                            onDismiss()
+                        }
+                    )
+                )
+                HorizontalDivider()
+            }
 
             SortOption.entries.forEachIndexed { index, option ->
                 if (index > 0 && index % 2 == 0) HorizontalDivider()
