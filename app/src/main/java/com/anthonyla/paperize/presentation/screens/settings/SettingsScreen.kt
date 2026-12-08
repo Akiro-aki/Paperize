@@ -1,10 +1,5 @@
 package com.anthonyla.paperize.presentation.screens.settings
 
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import android.os.PowerManager
-import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -30,7 +25,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -38,14 +32,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.anthonyla.paperize.R
 import com.anthonyla.paperize.core.WallpaperMode
 import com.anthonyla.paperize.domain.model.AppSettings
+import com.anthonyla.paperize.presentation.common.rememberIgnoringBatteryOptimizations
+import com.anthonyla.paperize.presentation.common.requestIgnoreBatteryOptimizations
 import com.anthonyla.paperize.presentation.common.components.BackTopAppBar
 import com.anthonyla.paperize.presentation.common.components.ConfirmDialog
 import com.anthonyla.paperize.presentation.common.components.SettingSwitchItem
@@ -68,15 +61,7 @@ fun SettingsScreen(
     var showResetDialog by rememberSaveable { mutableStateOf(false) }
     var pendingMode by rememberSaveable { mutableStateOf<WallpaperMode?>(null) }
     val context = LocalContext.current
-    val powerManager = context.getSystemService(PowerManager::class.java)
-
-    var isIgnoringBatteryOptimizations by remember {
-        mutableStateOf(powerManager.isIgnoringBatteryOptimizations(context.packageName))
-    }
-
-    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        isIgnoringBatteryOptimizations = powerManager.isIgnoringBatteryOptimizations(context.packageName)
-    }
+    val isIgnoringBatteryOptimizations = rememberIgnoringBatteryOptimizations()
 
     Scaffold(
         topBar = {
@@ -248,19 +233,6 @@ fun SettingsScreen(
                 confirmLabel = stringResource(R.string.switch_mode_button)
             )
         }
-    }
-}
-
-private fun requestIgnoreBatteryOptimizations(context: Context) {
-    val requests = listOf(
-        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, "package:${context.packageName}".toUri()),
-        Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-    )
-    for (request in requests) {
-        try {
-            context.startActivity(request)
-            return
-        } catch (_: ActivityNotFoundException) {}
     }
 }
 
