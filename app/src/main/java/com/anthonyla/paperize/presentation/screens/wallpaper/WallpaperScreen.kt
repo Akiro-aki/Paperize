@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PhotoAlbum
@@ -37,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.anthonyla.paperize.R
@@ -48,7 +50,10 @@ import com.anthonyla.paperize.domain.model.MIN_LIVE_INTERVAL_MINUTES
 import com.anthonyla.paperize.domain.model.ScheduleSettings
 import com.anthonyla.paperize.domain.model.Wallpaper
 import com.anthonyla.paperize.domain.model.WallpaperEffects
+import com.anthonyla.paperize.domain.model.usesVisibleLiveTimer
 import com.anthonyla.paperize.presentation.common.components.AlbumCover
+import com.anthonyla.paperize.presentation.common.rememberIgnoringBatteryOptimizations
+import com.anthonyla.paperize.presentation.common.requestIgnoreBatteryOptimizations
 import com.anthonyla.paperize.presentation.common.components.SettingSwitchItem
 import com.anthonyla.paperize.presentation.common.components.SettingText
 import com.anthonyla.paperize.presentation.common.components.SettingsGroup
@@ -108,6 +113,11 @@ fun WallpaperScreen(
     val selectedScaling = if (wallpaperMode == WallpaperMode.LIVE) scheduleSettings.liveScalingType else scheduleSettings.scalingType
 
     val hasAlbumSelected = scheduleSettings.activeScreens(wallpaperMode).isNotEmpty()
+    val context = LocalContext.current
+    val isIgnoringBatteryOptimizations = rememberIgnoringBatteryOptimizations()
+    // Background work only: the short live timer runs while the wallpaper is visible
+    val runsInBackground = scheduleSettings.isRotating(wallpaperMode) &&
+        !(wallpaperMode == WallpaperMode.LIVE && usesVisibleLiveTimer(scheduleSettings.liveIntervalMinutes))
 
     Column(
         modifier = Modifier
@@ -161,6 +171,22 @@ fun WallpaperScreen(
                     checked = scheduleSettings.enableChanger,
                     onCheckedChange = onToggleChanger
                 )
+            }
+            if (runsInBackground && !isIgnoringBatteryOptimizations) {
+                SettingsRow(onClick = { requestIgnoreBatteryOptimizations(context) }) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(AppSpacing.medium),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Default.BatteryAlert, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                        SettingText(
+                            title = stringResource(R.string.changes_may_arrive_late),
+                            description = stringResource(R.string.battery_optimization_description),
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
             }
             if (scheduleSettings.enableChanger && bothEnabled) {
                 SettingSwitchItem(
