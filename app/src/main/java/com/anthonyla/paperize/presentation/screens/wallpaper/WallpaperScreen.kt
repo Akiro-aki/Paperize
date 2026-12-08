@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.anthonyla.paperize.R
+import com.anthonyla.paperize.core.RotationOrder
 import com.anthonyla.paperize.core.ScalingType
 import com.anthonyla.paperize.core.ScreenType
 import com.anthonyla.paperize.core.WallpaperMode
@@ -52,7 +53,10 @@ import com.anthonyla.paperize.presentation.common.components.AlbumCover
 import com.anthonyla.paperize.presentation.common.components.SettingSwitchItem
 import com.anthonyla.paperize.presentation.common.components.SettingText
 import com.anthonyla.paperize.presentation.common.components.SettingsGroup
+import com.anthonyla.paperize.presentation.common.components.CustomSortOption
 import com.anthonyla.paperize.presentation.common.components.SettingsRow
+import com.anthonyla.paperize.presentation.common.components.SortBottomSheet
+import com.anthonyla.paperize.presentation.common.components.SortOption
 import com.anthonyla.paperize.presentation.common.theme.AppIconSizes
 import com.anthonyla.paperize.presentation.common.theme.AppSpacing
 import com.anthonyla.paperize.presentation.common.theme.AppThumbnails
@@ -77,6 +81,7 @@ fun WallpaperScreen(
 ) {
     var albumPickerScreen by rememberSaveable { mutableStateOf<ScreenType?>(null) }
     var showEmptyAlbumWarning by rememberSaveable { mutableStateOf(false) }
+    var showRotationOrderPicker by rememberSaveable { mutableStateOf(false) }
 
     val homeEnabled = scheduleSettings.homeEnabled
     val lockEnabled = scheduleSettings.lockEnabled
@@ -87,6 +92,8 @@ fun WallpaperScreen(
         else -> scheduleSettings.lockEffects
     }
     val bothEnabled = wallpaperMode == WallpaperMode.STATIC && homeEnabled && lockEnabled
+
+    fun setRotationOrder(order: RotationOrder) = onUpdateScheduleSettings { it.copy(rotationOrder = order) }
 
     fun updateEffects(edit: (WallpaperEffects) -> WallpaperEffects) = onUpdateScheduleSettings { settings ->
         if (wallpaperMode == WallpaperMode.LIVE) {
@@ -218,6 +225,24 @@ fun WallpaperScreen(
                     onUpdateScheduleSettings { it.copy(shuffleEnabled = enabled) }
                 }
             )
+            if (!scheduleSettings.shuffleEnabled) {
+                SettingsRow(onClick = { showRotationOrderPicker = true }) {
+                    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        SettingText(
+                            title = stringResource(R.string.rotation_order),
+                            description = stringResource(
+                                scheduleSettings.rotationOrder.sortOption?.labelRes ?: R.string.rotation_order_custom
+                            ),
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
         }
 
         if (hasAlbumSelected) {
@@ -365,6 +390,20 @@ fun WallpaperScreen(
         )
     }
 
+    if (showRotationOrderPicker) {
+        SortBottomSheet(
+            selectedOption = scheduleSettings.rotationOrder.sortOption,
+            onSortSelected = { option -> setRotationOrder(RotationOrder.entries.first { it.sortOption == option }) },
+            onDismiss = { showRotationOrderPicker = false },
+            title = stringResource(R.string.rotation_order),
+            custom = CustomSortOption(
+                label = stringResource(R.string.rotation_order_custom),
+                description = stringResource(R.string.rotation_order_custom_hint),
+                onSelected = { setRotationOrder(RotationOrder.CUSTOM) }
+            )
+        )
+    }
+
     if (showEmptyAlbumWarning) {
         AlertDialog(
             onDismissRequest = { showEmptyAlbumWarning = false },
@@ -443,6 +482,17 @@ private fun AlbumSelector(albumId: String?, albums: List<AlbumSummary>, label: S
         }
     }
 }
+
+private val RotationOrder.sortOption: SortOption?
+    get() = when (this) {
+        RotationOrder.CUSTOM -> null
+        RotationOrder.NAME_ASC -> SortOption.NAME_ASC
+        RotationOrder.NAME_DESC -> SortOption.NAME_DESC
+        RotationOrder.DATE_ADDED_ASC -> SortOption.DATE_ADDED_ASC
+        RotationOrder.DATE_ADDED_DESC -> SortOption.DATE_ADDED_DESC
+        RotationOrder.DATE_MODIFIED_ASC -> SortOption.DATE_MODIFIED_ASC
+        RotationOrder.DATE_MODIFIED_DESC -> SortOption.DATE_MODIFIED_DESC
+    }
 
 private class ImageEffect(
     @StringRes val title: Int,

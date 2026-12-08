@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.anthonyla.paperize.core.RotationOrder
 import com.anthonyla.paperize.core.ScalingType
 import com.anthonyla.paperize.core.WallpaperMode
 import com.anthonyla.paperize.data.PREFERENCES_NAME
@@ -35,6 +36,7 @@ private val WALLPAPER_MODE = stringPreferencesKey("wallpaper_mode")
 private val ENABLE_CHANGER = booleanPreferencesKey("enable_changer")
 private val SEPARATE_SCHEDULES = booleanPreferencesKey("separate_schedules")
 private val SHUFFLE_ENABLED = booleanPreferencesKey("shuffle_enabled")
+private val ROTATION_ORDER = stringPreferencesKey("rotation_order")
 private val HOME_ENABLED = booleanPreferencesKey("home_enabled")
 private val LOCK_ENABLED = booleanPreferencesKey("lock_enabled")
 private val HOME_ALBUM_ID = stringPreferencesKey("home_album_id")
@@ -103,6 +105,7 @@ class SettingsRepositoryImpl @Inject constructor(
             prefs[ENABLE_CHANGER] = settings.enableChanger
             prefs[SEPARATE_SCHEDULES] = settings.separateSchedules
             prefs[SHUFFLE_ENABLED] = settings.shuffleEnabled
+            prefs[ROTATION_ORDER] = settings.rotationOrder.name
             prefs[HOME_ENABLED] = settings.homeEnabled
             prefs[LOCK_ENABLED] = settings.lockEnabled
             prefs.setOrRemove(HOME_ALBUM_ID, settings.homeAlbumId)
@@ -153,6 +156,7 @@ class SettingsRepositoryImpl @Inject constructor(
             enableChanger = prefs[ENABLE_CHANGER] ?: defaults.enableChanger,
             separateSchedules = prefs[SEPARATE_SCHEDULES] ?: defaults.separateSchedules,
             shuffleEnabled = prefs[SHUFFLE_ENABLED] ?: defaults.shuffleEnabled,
+            rotationOrder = RotationOrder.fromString(prefs[ROTATION_ORDER]),
             homeEnabled = prefs[HOME_ENABLED] ?: defaults.homeEnabled,
             lockEnabled = prefs[LOCK_ENABLED] ?: defaults.lockEnabled,
             homeAlbumId = prefs[HOME_ALBUM_ID],

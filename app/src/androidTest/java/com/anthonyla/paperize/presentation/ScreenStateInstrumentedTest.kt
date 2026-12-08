@@ -135,7 +135,8 @@ class ScreenStateInstrumentedTest {
         )
         setContent {
             AlbumViewScreen(
-                onNavigateBack = {}, onNavigateToFolder = {}, onNavigateToWallpaperView = {}, viewModel = viewModel
+                onNavigateBack = {}, onNavigateToFolder = {}, onNavigateToArrange = {}, onNavigateToWallpaperView = {},
+                viewModel = viewModel
             )
         }
         val deleteButton = compose.onNodeWithContentDescription(context.getString(R.string.delete_album))

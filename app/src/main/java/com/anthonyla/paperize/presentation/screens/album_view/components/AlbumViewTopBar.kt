@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -26,6 +27,7 @@ fun AlbumViewTopBar(
     allSelected: Boolean,
     onNavigateBack: () -> Unit,
     onSortClick: () -> Unit,
+    onArrangeClick: () -> Unit,
     onDeleteAlbum: () -> Unit,
     onSelectAll: () -> Unit,
     onDeleteSelected: () -> Unit,
@@ -69,6 +71,12 @@ fun AlbumViewTopBar(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.Sort,
                     contentDescription = stringResource(R.string.sort)
+                )
+            }
+            IconButton(onClick = onArrangeClick) {
+                Icon(
+                    imageVector = Icons.Default.SwapVert,
+                    contentDescription = stringResource(R.string.arrange)
                 )
             }
             IconButton(onClick = onDeleteAlbum) {

@@ -18,6 +18,9 @@ object HomeRoute
 data class AlbumRoute(val albumId: String)
 
 @Serializable
+data class ArrangeRoute(val albumId: String)
+
+@Serializable
 data class FolderRoute(val folderId: String)
 
 @Serializable

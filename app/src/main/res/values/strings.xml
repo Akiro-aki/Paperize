@@ -96,10 +96,17 @@
   <string name="adaptive_brightness">Adaptive Brightness</string>
   <string name="adjust_brightness_based_on_mode">Adjust brightness based on dark/light mode</string>
   <string name="randomly_shuffle_the_wallpapers">Randomly shuffle the wallpapers</string>
+  <string name="rotation_order">Rotation Order</string>
+  <string name="rotation_order_custom">Custom</string>
+  <string name="rotation_order_custom_hint">The order you arrange in each album</string>
   <string name="changing_wallpaper">Changing wallpaper…</string>
   <string name="add_wallpapers">Add wallpapers</string>
   <string name="select_album">Select album</string>
   <string name="sort">Sort</string>
+  <string name="arrange">Arrange</string>
+  <string name="arrange_failed">Could not save the order. Please try again.</string>
+  <string name="move_up">Move up</string>
+  <string name="move_down">Move down</string>
   <string name="notification_permission_title">Enable Notifications</string>
   <string name="notification_permission_description">Allow Paperize to send notifications about wallpaper changes and when the app is running in the background. You can change this anytime in settings.</string>
   <string name="skip">Skip</string>

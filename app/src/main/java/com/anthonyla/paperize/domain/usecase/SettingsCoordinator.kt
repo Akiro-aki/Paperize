@@ -65,10 +65,10 @@ class SettingsCoordinator @Inject constructor(
                 lockAlbumId = edited.lockAlbumId.takeIf { edited.lockEnabled }
             ).stoppedIfIdle(mode)
         }
-        if (previous.shuffleEnabled != updated.shuffleEnabled) {
+        if (previous.shuffleEnabled != updated.shuffleEnabled || previous.rotationOrder != updated.rotationOrder) {
             // Stale queues only delay the new order
             runCatchingCancellable { wallpaperRepository.clearAllQueues() }
-                .onFailure { Log.w(TAG, "Could not clear queues after shuffle change", it) }
+                .onFailure { Log.w(TAG, "Could not clear queues after an order change", it) }
         }
         if (updated.hasSchedulingChanges(previous)) {
             val changedIntervals = ScreenType.entries.filter { updated.intervalMinutes(it) != previous.intervalMinutes(it) }

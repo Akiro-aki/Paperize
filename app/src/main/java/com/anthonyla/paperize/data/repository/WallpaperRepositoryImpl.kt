@@ -6,6 +6,7 @@ import com.anthonyla.paperize.data.database.PaperizeDatabase
 import com.anthonyla.paperize.data.database.entities.WallpaperCurrentEntity
 import com.anthonyla.paperize.data.mapper.toDomainModel
 import com.anthonyla.paperize.domain.model.Wallpaper
+import com.anthonyla.paperize.domain.repository.SettingsRepository
 import com.anthonyla.paperize.domain.repository.WallpaperRepository
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -14,7 +15,8 @@ import kotlinx.coroutines.flow.map
 
 @Singleton
 class WallpaperRepositoryImpl @Inject constructor(
-    private val database: PaperizeDatabase
+    private val database: PaperizeDatabase,
+    private val settingsRepository: SettingsRepository
 ) : WallpaperRepository {
 
     private val wallpaperDao = database.wallpaperDao()
@@ -61,7 +63,7 @@ class WallpaperRepositoryImpl @Inject constructor(
             else -> null
         } else null
         val otherQueue = otherScreen?.let { wallpaperQueueDao.getQueuedWallpaperIds(albumId, it) }.orEmpty()
-        val ordered = wallpaperDao.getOrderedWallpaperIdsByAlbum(albumId)
+        val ordered = wallpaperDao.getOrderedWallpaperIdsByAlbum(albumId, rotationOrder())
         val ids = if (shuffle) QueueBuilder.mergeWithExistingQueue(otherQueue, ordered) else ordered
         wallpaperQueueDao.rebuildQueue(albumId, screenType, ids)
         if (otherScreen != null && otherQueue.isEmpty()) {
@@ -75,10 +77,12 @@ class WallpaperRepositoryImpl @Inject constructor(
         wallpaperId: String
     ) {
         database.withTransaction {
-            val ordered = wallpaperDao.getOrderedWallpaperIdsByAlbum(albumId)
+            val ordered = wallpaperDao.getOrderedWallpaperIdsByAlbum(albumId, rotationOrder())
             wallpaperQueueDao.rebuildQueue(albumId, screenType, QueueBuilder.idsAfter(ordered, wallpaperId))
         }
     }
+
+    private suspend fun rotationOrder() = settingsRepository.getScheduleSettings().rotationOrder
 
     override suspend fun clearAllQueues() {
         wallpaperQueueDao.clearAllQueues()

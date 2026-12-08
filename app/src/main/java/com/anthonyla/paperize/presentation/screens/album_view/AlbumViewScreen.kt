@@ -43,6 +43,7 @@ import com.anthonyla.paperize.presentation.screens.album_view.components.ImportP
 fun AlbumViewScreen(
     onNavigateBack: () -> Unit,
     onNavigateToFolder: (String) -> Unit,
+    onNavigateToArrange: () -> Unit,
     onNavigateToWallpaperView: (Wallpaper) -> Unit,
     viewModel: AlbumViewViewModel = hiltViewModel()
 ) {
@@ -106,6 +107,7 @@ fun AlbumViewScreen(
                 allSelected = allSelected,
                 onNavigateBack = onNavigateBack,
                 onSortClick = { showSortSheet = true },
+                onArrangeClick = onNavigateToArrange,
                 onDeleteAlbum = { if (!isDeleting) showDeleteAlbumDialog = true },
                 onSelectAll = { if (allSelected) viewModel.clearSelection() else viewModel.selectAll() },
                 onDeleteSelected = { if (!isDeleting) showDeleteSelectedDialog = true },

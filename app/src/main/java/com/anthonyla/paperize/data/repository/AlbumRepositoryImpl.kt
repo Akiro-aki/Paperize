@@ -40,6 +40,17 @@ class AlbumRepositoryImpl @Inject constructor(
     override fun getFolderByIdFlow(folderId: String): Flow<Folder?> =
         folderDao.getFolderWithWallpapersFlow(folderId).map { it?.toDomainModel() }
 
+    override fun getAlbumWallpapersFlow(albumId: String): Flow<List<Wallpaper>> =
+        wallpaperDao.getAlbumWallpapersFlow(albumId).map { wallpapers -> wallpapers.map { it.toDomainModel() } }
+
+    override suspend fun arrangeWallpapers(albumId: String, wallpaperIds: List<String>) {
+        database.withTransaction {
+            wallpaperIds.forEachIndexed { index, id -> wallpaperDao.setDisplayOrder(albumId, id, index) }
+            queueDao.clearAlbumQueues(albumId)
+            refreshAlbum(albumId)
+        }
+    }
+
     override suspend fun getFolderSummaries(albumId: String): List<FolderSummary> =
         folderDao.getFoldersByAlbum(albumId).map { it.toSummary() }
 
