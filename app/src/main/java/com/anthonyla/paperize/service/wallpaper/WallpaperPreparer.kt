@@ -100,6 +100,14 @@ class WallpaperPreparer @Inject constructor(
         }.onFailure { Log.w(TAG, "Queue sync failed; it will rebuild on the next change", it) }
     }
 
+    suspend fun previous(albumId: String, screenType: ScreenType): Wallpaper? =
+        wallpaperRepository.getPreviousWallpaper(albumId, screenType)
+
+    suspend fun completePrevious(albumId: String, screenType: ScreenType, wallpaperId: String) {
+        runCatchingCancellable { wallpaperRepository.stepBack(albumId, screenType, wallpaperId) }
+            .onFailure { Log.e(TAG, "Applied wallpaper could not be recorded as current", it) }
+    }
+
     suspend fun restore(prepared: PreparedWallpaper) =
         restoreToQueueFront(prepared.wallpaper.albumId, prepared.screenType, prepared.wallpaper.id)
 

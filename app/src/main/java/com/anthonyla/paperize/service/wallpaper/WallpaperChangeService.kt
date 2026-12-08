@@ -15,6 +15,7 @@ import androidx.core.app.ServiceCompat
 import com.anthonyla.paperize.R
 import com.anthonyla.paperize.core.ScreenType
 import com.anthonyla.paperize.core.runCatchingCancellable
+import com.anthonyla.paperize.domain.model.ScheduleSettings
 import com.anthonyla.paperize.domain.repository.SettingsRepository
 import com.anthonyla.paperize.domain.repository.WallpaperRepository
 import com.anthonyla.paperize.domain.usecase.SettingsCoordinator
@@ -50,6 +51,7 @@ class WallpaperChangeService : Service() {
                 runCatchingCancellable {
                     when (action) {
                         ACTION_CHANGE_WALLPAPER -> changeWallpaper(screen)
+                        ACTION_PREVIOUS_WALLPAPER -> previousWallpaper()
                         ACTION_APPLY_SPECIFIC_WALLPAPER -> applySpecificWallpaper(
                             intent.getStringExtra(EXTRA_WALLPAPER_ID)!!, screen!!, intent.getBooleanExtra(EXTRA_START_SEQUENCE, false)
                         )
@@ -65,11 +67,18 @@ class WallpaperChangeService : Service() {
         return START_NOT_STICKY
     }
 
-    private suspend fun changeWallpaper(screen: ScreenType?) {
+    private suspend fun changeWallpaper(screen: ScreenType?) = forEachTarget(screen, wallpaperController::change)
+
+    private suspend fun previousWallpaper() = forEachTarget(null, wallpaperController::previous)
+
+    private suspend fun forEachTarget(
+        screen: ScreenType?,
+        action: suspend (ScreenType, ScheduleSettings) -> WallpaperChangeOutcome
+    ) {
         val targets = screen?.let(::setOf)
             ?: settingsRepository.getScheduleSettings().activeScreens(settingsRepository.getWallpaperMode())
         for (target in targets) {
-            val outcome = wallpaperController.change(target, settingsRepository.getScheduleSettings())
+            val outcome = action(target, settingsRepository.getScheduleSettings())
             if (outcome.changed) coordinator.resetAfterManualChange(target)
             report(outcome)
         }
@@ -136,6 +145,7 @@ class WallpaperChangeService : Service() {
         const val NOTIFICATION_CHANNEL_ID = "paperize_channel"
         private const val TAG = "WallpaperChangeService"
         private const val ACTION_CHANGE_WALLPAPER = "com.anthonyla.paperize.ACTION_CHANGE_WALLPAPER"
+        private const val ACTION_PREVIOUS_WALLPAPER = "com.anthonyla.paperize.ACTION_PREVIOUS_WALLPAPER"
         private const val ACTION_APPLY_SPECIFIC_WALLPAPER = "com.anthonyla.paperize.ACTION_APPLY_SPECIFIC_WALLPAPER"
         private const val ACTION_REAPPLY_EFFECTS = "com.anthonyla.paperize.ACTION_REAPPLY_EFFECTS"
         private const val EXTRA_SCREEN_TYPE = "screen_type"
@@ -150,6 +160,8 @@ class WallpaperChangeService : Service() {
 
         fun changeWallpaper(context: Context, screen: ScreenType? = null) =
             start(context, ACTION_CHANGE_WALLPAPER) { screen?.let { putExtra(EXTRA_SCREEN_TYPE, it.name) } }
+
+        fun previousWallpaper(context: Context) = start(context, ACTION_PREVIOUS_WALLPAPER)
 
         fun applyWallpaper(
             context: Context,

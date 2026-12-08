@@ -194,6 +194,26 @@ class AlbumRepositoryInstrumentedTest {
         }
     }
 
+    @Test fun steppingBackRestoresTheReplacedWallpaperAndQueuesItNext() = runBlocking {
+        db.albumDao().insertAlbum(AlbumEntity("album", "Album", null))
+        addImages(listOf("a", "b", "c").map { testWallpaper(it, "album", uri = "content://$it") })
+        wallpapers.setCurrentWallpaper("album", ScreenType.LOCK, "c")
+        wallpapers.setCurrentWallpaper("album", ScreenType.LOCK, "a")
+        wallpapers.setCurrentWallpaper("album", ScreenType.HOME, "a")
+        wallpapers.setCurrentWallpaper("album", ScreenType.HOME, "b")
+        wallpapers.setCurrentWallpaper("album", ScreenType.HOME, "b")
+        assertEquals("a", wallpapers.getPreviousWallpaper("album", ScreenType.HOME)?.id)
+
+        wallpapers.stepBack("album", ScreenType.HOME, "a")
+        assertEquals("a", wallpapers.getCurrentWallpaperFlow("album", ScreenType.HOME).first()?.id)
+        assertNull(wallpapers.getPreviousWallpaper("album", ScreenType.HOME))
+        assertEquals("b", wallpapers.getAndDequeueWallpaper("album", ScreenType.HOME, false)?.id)
+
+        // Trimming one screen's history keeps the other's
+        repeat(60) { wallpapers.setCurrentWallpaper("album", ScreenType.HOME, if (it % 2 == 0) "b" else "c") }
+        assertEquals("c", wallpapers.getPreviousWallpaper("album", ScreenType.LOCK)?.id)
+    }
+
     @Test fun concurrentQueueCreationKeepsBothScreensInSyncAndDoesNotRefillConsumedItems() = runBlocking {
         db.albumDao().insertAlbum(AlbumEntity("album", "Album", null))
         addImages((1..8).map {

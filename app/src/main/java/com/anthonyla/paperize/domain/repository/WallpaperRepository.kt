@@ -32,5 +32,11 @@ interface WallpaperRepository {
 
     fun getCurrentWallpaperFlow(albumId: String, screenType: ScreenType): Flow<Wallpaper?>
 
+    /** The replaced wallpaper goes into the screen's history. */
     suspend fun setCurrentWallpaper(albumId: String, screenType: ScreenType, wallpaperId: String)
+
+    suspend fun getPreviousWallpaper(albumId: String, screenType: ScreenType): Wallpaper?
+
+    /** Makes [wallpaperId] current again from history; the replaced one is next in the queue. */
+    suspend fun stepBack(albumId: String, screenType: ScreenType, wallpaperId: String)
 }
