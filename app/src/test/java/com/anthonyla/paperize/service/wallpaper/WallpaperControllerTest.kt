@@ -163,6 +163,23 @@ class WallpaperControllerTest {
         coVerify { repository.startSequenceAfter("album", ScreenType.LOCK, "image") }
     }
 
+    @Test fun `previous applies the newest history image once to both screens and steps both back`() = runTest {
+        coEvery { repository.getPreviousWallpaper("album", ScreenType.HOME) } returns image
+        coEvery { renderer.render(image, ScreenType.HOME, settings) } returns bitmap
+        every { manager.setBitmap(bitmap, null, true, FLAG_SYSTEM or FLAG_LOCK) } returns 1
+        assertEquals(WallpaperChangeOutcome(changed = true), controller.previous(ScreenType.BOTH, settings))
+        coVerify { repository.stepBack("album", ScreenType.HOME, "image") }
+        coVerify { repository.stepBack("album", ScreenType.LOCK, "image") }
+        coVerify(exactly = 0) { repository.setCurrentWallpaper(any(), any(), any()) }
+        coVerify(exactly = 0) { repository.getAndDequeueWallpaper(any(), any(), any()) }
+    }
+
+    @Test fun `previous without history leaves the wallpaper alone`() = runTest {
+        coEvery { repository.getPreviousWallpaper("album", ScreenType.HOME) } returns null
+        assertEquals(WallpaperChangeOutcome(), controller.previous(ScreenType.HOME, settings))
+        verify(exactly = 0) { manager.setBitmap(any(), any(), any(), any()) }
+    }
+
     @Test fun `reapplying a readable current image does not consume the next item`() = runTest {
         val given = settings.copy(adaptiveBrightness = true)
         every { repository.getCurrentWallpaperFlow("album", ScreenType.HOME) } returns flowOf(image)

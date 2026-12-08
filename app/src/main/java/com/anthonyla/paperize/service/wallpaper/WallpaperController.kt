@@ -100,6 +100,28 @@ class WallpaperController @Inject constructor(
         screen: ScreenType,
         settings: ScheduleSettings,
         startSequenceHere: Boolean
+    ): WallpaperChangeOutcome = apply(wallpaper, screen, settings) {
+        prepare.completeSpecific(wallpaper.albumId, it, wallpaper.id, settings.shuffleEnabled, startSequenceHere)
+    }
+
+    /** Static only: the live engine keeps no history. */
+    suspend fun previous(screen: ScreenType, settings: ScheduleSettings): WallpaperChangeOutcome {
+        if (screen == ScreenType.LIVE) return WallpaperChangeOutcome()
+        val synchronized = screen == ScreenType.BOTH && screen in settings.activeScreens(WallpaperMode.STATIC)
+        return attemptEach(if (synchronized) listOf(screen) else screen.staticScreens()) { target ->
+            val albumId = settings.albumId(target) ?: return@attemptEach WallpaperChangeOutcome()
+            // Both screens record the same history while synchronized
+            val wallpaper = prepare.previous(albumId, target.staticScreens().first())
+                ?: return@attemptEach WallpaperChangeOutcome()
+            apply(wallpaper, target, settings) { prepare.completePrevious(albumId, it, wallpaper.id) }
+        }
+    }
+
+    private suspend fun apply(
+        wallpaper: Wallpaper,
+        screen: ScreenType,
+        settings: ScheduleSettings,
+        complete: suspend (ScreenType) -> Unit
     ): WallpaperChangeOutcome {
         val targets = if (screen == ScreenType.BOTH && !settings.sameStaticPresentation()) {
             listOf(ScreenType.HOME, ScreenType.LOCK)
@@ -107,11 +129,7 @@ class WallpaperController @Inject constructor(
         return attemptEach(targets) { target ->
             val renderScreen = if (target == ScreenType.BOTH) ScreenType.HOME else target
             val bitmap = renderOrThrow(wallpaper, renderScreen, settings)
-            applyBitmap(bitmap, target) {
-                target.staticScreens().forEach {
-                    prepare.completeSpecific(wallpaper.albumId, it, wallpaper.id, settings.shuffleEnabled, startSequenceHere)
-                }
-            }
+            applyBitmap(bitmap, target) { target.staticScreens().forEach { complete(it) } }
             WallpaperChangeOutcome(changed = true)
         }
     }
