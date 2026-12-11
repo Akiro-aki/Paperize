@@ -30,6 +30,7 @@ class WallpaperRepositoryImplTest {
         every { wallpaperDao() } returns wallpaperDao
         every { wallpaperQueueDao() } returns queueDao
         every { wallpaperCurrentDao() } returns currentDao
+        every { wallpaperHistoryDao() } returns mockk()
     }
 
     @Before fun setUp() {

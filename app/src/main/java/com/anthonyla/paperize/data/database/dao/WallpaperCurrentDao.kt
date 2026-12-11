@@ -23,6 +23,9 @@ interface WallpaperCurrentDao {
     @Query("SELECT * FROM wallpaper_current")
     suspend fun getCurrentWallpapers(): List<WallpaperCurrentEntity>
 
+    @Query("SELECT wallpaperId FROM wallpaper_current WHERE albumId = :albumId AND screenType = :screenType")
+    suspend fun getCurrentWallpaperId(albumId: String, screenType: ScreenType): String?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertCurrentWallpaper(entity: WallpaperCurrentEntity)
 }
