@@ -19,7 +19,14 @@
 </p>
 
 > **Fork notice:** This is a fork of [Paperize](https://github.com/Anthonyy232/Paperize) by Anthonyy232, licensed under GPL-3.0.
-> It installs as `com.anthonyla.paperize.fork`, alongside the original.
+> It installs as `com.anthonyla.paperize.fork`, alongside the original, and adds:
+>
+> - **Rotation Order**: with Shuffle off, wallpapers change by name, date added or date modified ([#669](https://github.com/Anthonyy232/Paperize/pull/669)).
+> - A **Pause changes** Quick Settings tile, and the existing tile renamed **Next wallpaper** ([#670](https://github.com/Anthonyy232/Paperize/pull/670)).
+> - A **Previous wallpaper** Quick Settings tile ([#678](https://github.com/Anthonyy232/Paperize/pull/678)).
+> - **Changes may arrive late** on the Wallpaper tab while battery optimization can hold changes back ([#671](https://github.com/Anthonyy232/Paperize/pull/671)).
+>
+> Each is also proposed upstream. Get the fork from its [releases](https://github.com/Akiro-aki/Paperize/releases/latest).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/feature-albums-dark.png">
@@ -43,7 +50,7 @@ Paperize is an Android app that changes your home and lock screen wallpaper on a
 1. On first launch, choose **Static Mode** or **Live Wallpaper Mode**.
 2. In **Library**, tap **+** to create an album, then add images or a folder to it. Paperize reads JPG, PNG, WEBP, AVIF, HEIC/HEIF, BMP, GIF and TIFF.
 3. In **Wallpaper**, turn on **Lock**, **Home** or both, pick an album for each, and set the time interval: from 15 minutes to 30 days, one for both screens or one each with **Individual Scheduling**. With **Shuffle** off, **Rotation Order** sets the order: by name, date added or date modified.
-4. Leave the rest to Paperize. **Wallpaper changing** pauses and resumes the schedule without clearing your albums. If changes arrive late, exempt Paperize from **Battery Optimization** in Settings.
+4. Leave the rest to Paperize. **Wallpaper changing** pauses and resumes the schedule without clearing your albums. While battery optimization lets Android hold the schedule back, the Wallpaper tab shows **Changes may arrive late**: tap it to let Paperize run in the background.
 
 To skip ahead, use **Change wallpaper now** in the app, the **Next wallpaper** Quick Settings tile, or the shortcut you get by long-pressing the app icon. In static mode, the **Previous wallpaper** tile goes back through the last 50 wallpapers, and changing again returns to the one you left. The **Pause changes** tile turns **Wallpaper changing** off and on. Tap the bin under a wallpaper in **Current Wallpapers** to take it out of its album and move on.
 
@@ -63,7 +70,9 @@ Switching modes in Settings resets your albums, wallpapers and settings.
 
 ## Install
 
-Paperize needs Android 12 or newer. Get it from [F-Droid](https://f-droid.org/en/packages/com.anthonyla.paperize/) or [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/com.anthonyla.paperize), or download the APK from the [latest release](https://github.com/Anthonyy232/Paperize/releases/latest).
+Paperize needs Android 12 or newer. Download the fork's APK from its [latest release](https://github.com/Akiro-aki/Paperize/releases/latest). It installs alongside the original and updates earlier fork releases in place.
+
+The original Paperize is on [F-Droid](https://f-droid.org/en/packages/com.anthonyla.paperize/), [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/com.anthonyla.paperize) and its [releases](https://github.com/Anthonyy232/Paperize/releases/latest).
 
 ## Translations
 
